@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '.section-header, .cestas-grid .cesta-card, .vantagens-grid .vantagem-card, ' +
       '.catalog-tabs, .catalog-panel:not([hidden]), .catalog-bonus, .catalog-avisos, ' +
       '.sobre-media, .sobre-content, .sobre-list li, .contato-cards .contato-card, ' +
-      '.contato-extra, .cta-band-inner'
+      '.contato-extra, .cta-band-inner, .trabalhe-intro, .trabalhe-form'
     );
 
     revealEls.forEach(function (el) {
@@ -97,6 +97,62 @@ document.addEventListener('DOMContentLoaded', function () {
 
     revealEls.forEach(function (el) {
       observer.observe(el);
+    });
+  }
+  // Trabalhe conosco: máscaras e envio pelo WhatsApp
+  var tcForm = document.getElementById('trabalheForm');
+  if (tcForm) {
+    var tcStatus = document.getElementById('trabalheStatus');
+    var tcTel = document.getElementById('tc-telefone');
+    var tcPret = document.getElementById('tc-pretensao');
+
+    tcTel.addEventListener('input', function () {
+      var d = tcTel.value.replace(/\D/g, '').slice(0, 11);
+      var out = d;
+      if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+      if (d.length > 6) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
+      tcTel.value = out;
+    });
+
+    tcPret.addEventListener('input', function () {
+      var d = tcPret.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9);
+      if (!d) { tcPret.value = ''; return; }
+      while (d.length < 3) d = '0' + d;
+      var inteiro = d.slice(0, -2).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      tcPret.value = 'R$ ' + inteiro + ',' + d.slice(-2);
+    });
+
+    tcForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var invalido = null;
+      tcForm.querySelectorAll('input[required]').forEach(function (inp) {
+        var ok = inp.value.trim() !== '';
+        if (inp === tcTel) ok = inp.value.replace(/\D/g, '').length >= 10;
+        inp.classList.toggle('invalid', !ok);
+        if (!ok && !invalido) invalido = inp;
+      });
+      if (invalido) {
+        tcStatus.className = 'form-status erro';
+        tcStatus.textContent = 'Preencha todos os campos (telefone com DDD).';
+        invalido.focus();
+        return;
+      }
+
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var msg = 'Olá! Quero trabalhar na D\'LAR. Segue meu cadastro:\n\n' +
+        '*Nome:* ' + v('tc-nome') + '\n' +
+        '*Telefone:* ' + v('tc-telefone') + '\n' +
+        '*Endereço:* ' + v('tc-endereco') + '\n' +
+        '*Ramo de atividade:* ' + v('tc-ramo') + '\n' +
+        '*Pretensão salarial:* ' + v('tc-pretensao');
+
+      window.open('https://wa.me/5511986272764?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      tcStatus.className = 'form-status ok';
+      tcStatus.textContent = 'Abrimos o WhatsApp com seus dados. É só tocar em enviar na conversa.';
+    });
+
+    tcForm.querySelectorAll('input').forEach(function (inp) {
+      inp.addEventListener('input', function () { inp.classList.remove('invalid'); });
     });
   }
 });

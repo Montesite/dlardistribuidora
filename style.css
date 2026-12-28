@@ -780,9 +780,9 @@ section { scroll-margin-top: var(--header-height); }
 
 .contato-extra {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1.3fr 1fr 1fr;
   gap: 24px;
-  max-width: 960px;
+  max-width: 1080px;
   margin: 0 auto;
   background: #ffffff;
   border: 1px solid var(--border);
@@ -819,6 +819,86 @@ section { scroll-margin-top: var(--header-height); }
 }
 
 .instagram-link:hover { text-decoration: underline; }
+
+/* ===== Trabalhe conosco ===== */
+.trabalhe {
+  position: relative;
+  padding: 96px 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.93), rgba(255,255,255,0.93)),
+    url('assets/hero-bg-cesta.jpg') center / cover no-repeat;
+}
+
+.trabalhe-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.trabalhe-intro h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 16px 0 14px;
+}
+
+.trabalhe-intro > p { color: var(--muted-foreground); font-size: 1.02rem; max-width: 460px; }
+
+.trabalhe-info { margin-top: 28px; display: grid; gap: 14px; }
+.trabalhe-info li { display: flex; align-items: center; gap: 14px; font-weight: 500; }
+.trabalhe-info .icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trabalhe-form {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 32px;
+  display: grid;
+  gap: 18px;
+}
+
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.form-field { display: grid; gap: 6px; }
+.form-field label { font-size: 0.86rem; font-weight: 600; }
+
+.form-field input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--foreground);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-field input::placeholder { color: #a8a194; }
+.form-field input:focus {
+  outline: none;
+  border-color: var(--red);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px var(--red-soft);
+}
+.form-field input.invalid { border-color: var(--red); }
+
+.trabalhe-form .btn { justify-self: start; }
+
+.form-status { font-size: 0.92rem; font-weight: 500; min-height: 1.2em; }
+.form-status.ok { color: #15803d; }
+.form-status.erro { color: var(--red); }
 
 /* ===== Footer ===== */
 .site-footer { background: #1d1d1b; color: #d6d1c7; padding: 64px 0 0; }
@@ -964,6 +1044,7 @@ section { scroll-margin-top: var(--header-height); }
 }
 
 @media (min-width: 1024px) {
+  .trabalhe { background-attachment: scroll, fixed; }
   .hero { background-attachment: fixed; }
 }
 
@@ -985,6 +1066,13 @@ section { scroll-margin-top: var(--header-height); }
   .nav-desktop a { font-size: 0.8rem; }
 }
 
+@media (max-width: 1000px) {
+  .nav-desktop { display: none; }
+  .nav-toggle { display: block; }
+}
+
+.nav-desktop a { white-space: nowrap; }
+
 @media (max-width: 900px) {
   .cestas-grid, .vantagens-grid { grid-template-columns: repeat(2, 1fr); }
   .hero { min-height: 0; }
@@ -992,6 +1080,7 @@ section { scroll-margin-top: var(--header-height); }
   .sobre-media { max-width: 520px; }
   .contato-cards { grid-template-columns: 1fr; }
   .contato-extra { grid-template-columns: 1fr; }
+  .trabalhe-grid { grid-template-columns: 1fr; gap: 40px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .cta-band-inner { justify-content: center; text-align: center; }
   .catalog-columns { grid-template-columns: 1fr; gap: 8px; }
@@ -1014,6 +1103,10 @@ section { scroll-margin-top: var(--header-height); }
   .catalog-bonus { grid-template-columns: 1fr; padding: 16px; }
   .bonus-media img { height: 220px; object-position: center 15%; }
   .catalog-avisos ul { flex-direction: column; }
+  .trabalhe { padding: 72px 0; }
+  .trabalhe-form { padding: 24px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .trabalhe-form .btn { width: 100%; justify-self: stretch; }
   .mobile-actions { display: flex; }
   body { padding-bottom: 52px; }
   .whatsapp-float { bottom: 72px; }
